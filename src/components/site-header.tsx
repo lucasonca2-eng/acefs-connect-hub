@@ -36,8 +36,8 @@ export function SiteHeader() {
       >
         <div className="mx-auto max-w-[1240px] px-6 md:px-10 h-[72px] flex items-center justify-between gap-6">
           <AnimatedLogo className="shrink-0" />
-          <nav className="hidden md:block">
-            <ul className="flex gap-8 list-none">
+          <nav className="hidden lg:block">
+            <ul className="flex gap-5 xl:gap-8 list-none">
               {nav.map((n) => (
                 <li key={n.to}>
                   <Link
@@ -51,7 +51,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <a
               href="https://app.higestor.com.br/inscricao/empresa/associacao-comercial-de-feira-de-santana"
               target="_blank"
@@ -63,7 +63,8 @@ export function SiteHeader() {
           </div>
           <button
             aria-label="Menu"
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-navy"
+            aria-expanded={open}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-navy"
             onClick={() => setOpen((v) => !v)}
           >
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -77,7 +78,7 @@ export function SiteHeader() {
           </button>
         </div>
         {open && (
-          <div className="md:hidden border-t border-line bg-white">
+          <div className="lg:hidden border-t border-line bg-white">
             <ul className="px-6 py-4 space-y-1">
               {nav.map((n) => (
                 <li key={n.to}>
