@@ -241,7 +241,7 @@ function RadioSection() {
             A voz do comércio feirense, ao vivo.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-soft max-w-[440px]">
-            A Rádio ACEFS leva boletins, entrevistas e a pauta econômica da região direto da sede da associação para o empresariado de Feira de Santana.
+            Todo domingo, o programa Negócios & Conexões leva entrevistas e a pauta econômica da região para o empresariado de Feira de Santana.
           </p>
         </div>
         <div className="md:col-span-7">
@@ -264,13 +264,12 @@ function RadioSection() {
           <p>
             Todos os domingos, das 13h às 15h, apresentado por Genildo Melo, presidente da ACEFS, e o jornalista e empresário Danillo Freitas, o programa promove entrevistas, análises e debates sobre empreendedorismo, inovação, gestão, associativismo, oportunidades de mercado e os principais temas que impactam o setor produtivo.
           </p>
-          <button
-            disabled
-            title="Em breve — edições anteriores estarão disponíveis em podcast"
-            className="mt-2 inline-flex items-center gap-2 border border-line text-ink-soft/60 px-5 py-2.5 rounded-md font-semibold text-[13px] cursor-not-allowed"
+          <Link
+            to="/negocios-e-conexoes"
+            className="mt-2 inline-flex items-center gap-2 border border-line text-navy hover:bg-cream px-5 py-2.5 rounded-md font-semibold text-[13px] transition-colors"
           >
-            Veja edições anteriores
-          </button>
+            Conheça o programa
+          </Link>
         </div>
       </div>
     </section>

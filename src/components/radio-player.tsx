@@ -11,7 +11,10 @@ import { useEffect, useRef, useState } from "react";
  */
 export const RADIO_STREAM_URL: string | null = null;
 
-export const RADIO_PROGRAM_LABEL = "Programa do Comércio — boletim das 18h";
+export const RADIO_PROGRAM_LABEL = "Negócios & Conexões, domingos das 13h às 15h";
+
+// Sem URL direta do stream, o ouvinte vai pro site da rádio (passado pela ACEFS).
+export const RADIO_SITE_URL = "https://www.sociedadenewsfm.com.br";
 
 type RadioStatus = "idle" | "loading" | "playing" | "paused" | "offline" | "error";
 
@@ -100,7 +103,7 @@ function statusLabel(status: RadioStatus) {
     case "error":
       return "Sem sinal";
     default:
-      return "Fora do ar";
+      return "FM 102.1";
   }
 }
 
@@ -161,13 +164,24 @@ export function RadioFeatureCard() {
 
         <div>
           <div className="font-display font-semibold text-[22px] leading-tight">
-            Transmissão ao vivo direto da sede
+            Ao vivo na Rádio Sociedade News
           </div>
           <p className="mt-2 text-[14px] text-white/70 leading-relaxed max-w-[420px]">
-            {RADIO_PROGRAM_LABEL}. Boletins, entrevistas e pauta econômica para o empresariado feirense.
+            {RADIO_PROGRAM_LABEL}. Entrevistas e pauta econômica para o empresariado feirense.
           </p>
         </div>
 
+        {status === "offline" ? (
+          <a
+            href={RADIO_SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 self-start bg-gold text-navy-deep hover:bg-gold-soft transition-colors px-5 py-3 rounded-full font-semibold text-[14px]"
+          >
+            <PlayIcon />
+            Ouvir na Sociedade News
+          </a>
+        ) : (
         <div className="flex items-center gap-3">
           <button
             onClick={toggle}
@@ -185,10 +199,9 @@ export function RadioFeatureCard() {
           >
             <VolumeIcon muted={muted} />
           </button>
-          <span className="text-[12.5px] text-white/50">
-            {status === "offline" ? "Transmissão ainda não configurada" : "Ouvir agora"}
-          </span>
+          <span className="text-[12.5px] text-white/50">Ouvir agora</span>
         </div>
+        )}
       </div>
     </div>
   );

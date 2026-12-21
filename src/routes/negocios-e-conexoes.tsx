@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "./quem-somos";
+import { RADIO_SITE_URL } from "@/components/radio-player";
 
 export const Route = createFileRoute("/negocios-e-conexoes")({
   head: () => ({
@@ -42,17 +43,14 @@ function ProgramaRadio() {
               associativismo, oportunidades de mercado e os principais temas que impactam o setor produtivo.
             </p>
 
-            <div className="my-8 bg-mint p-6 rounded-lg text-center">
-              <span className="text-green font-bold">▶ Player de Transmissão ao Vivo (Em breve)</span>
-            </div>
-
-            <button
-              type="button"
-              disabled
-              className="bg-line text-ink px-6 py-3 rounded-md cursor-not-allowed opacity-70 font-semibold text-[14px]"
+            <a
+              href={RADIO_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 bg-green text-white hover:opacity-90 transition-opacity px-6 py-3 rounded-md font-semibold text-[14px]"
             >
-              Veja as edições anteriores (Em breve no Spotify)
-            </button>
+              ▶ Ouvir ao vivo na Sociedade News FM
+            </a>
           </div>
         </div>
       </section>
